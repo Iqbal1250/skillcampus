@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+body 
+{
+    font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+[x-cloak] 
+{ 
+    display: none !important; 
+}
