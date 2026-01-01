@@ -9,9 +9,20 @@ class CheckHost
 {
     public function handle(Request $request, Closure $next)
     {
-        // Cek host
-        if ($request->getHost() !== 'skillcampus.test') {
-            abort(403, 'Akses ditolak');
+        // ⛔ MATIKAN VALIDASI HOST SAAT PRODUCTION (HEROKU)
+        if (app()->environment('production')) {
+            return $next($request);
+        }
+
+        // ✅ VALIDASI HANYA UNTUK LOCAL / DEV
+        $allowedHosts = [
+            'skillcampus.test',
+            'localhost',
+            '127.0.0.1',
+        ];
+
+        if (! in_array($request->getHost(), $allowedHosts)) {
+            abort(403, 'Unauthorized host');
         }
 
         return $next($request);
